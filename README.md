@@ -15,7 +15,7 @@
 
 ## What it does
 
-A remote MCP server. Connect it to any MCP client and the agent gets four tools:
+An MCP server, hosted for you or run locally. Connect it to any MCP client and the agent gets four tools:
 
 | Tool | What it does | Needs a key |
 |---|---|---|
@@ -69,16 +69,49 @@ For a client that only supports local servers, bridge it with `mcp-remote`:
 
 ## How it works
 
-The server is a single Cloudflare Worker. It speaks MCP over Streamable HTTP, keeps no state and stores nothing. Each tool call is forwarded to the Velour API with the key you connected with, so usage is billed to your own wallet's credit. Models whose id ends in `:free` cost nothing.
+The hosted server is a single Cloudflare Worker. It speaks MCP over Streamable HTTP, keeps no state and stores nothing. Each tool call is forwarded to the Velour API with the key you connected with, so usage is billed to your own wallet's credit. Models whose id ends in `:free` cost nothing.
 
-## Run it yourself
+## Run it locally
+
+The same server also runs on your own machine over stdio, for clients that only start local servers. It needs Node 18 or newer and has no dependencies.
+
+```bash
+git clone https://github.com/velourdev/mcp.git
+```
+
+Then point your client at it:
+
+```json
+{
+  "mcpServers": {
+    "velour": {
+      "command": "node",
+      "args": ["/path/to/mcp/bin/velour-mcp.js"],
+      "env": { "VELOUR_API_KEY": "YOUR_KEY" }
+    }
+  }
+}
+```
+
+| Setting | What it is |
+|---|---|
+| `VELOUR_API_KEY` | Your access key. Needed for `chat` and `account`. |
+| `VELOUR_API` | API address. Defaults to `https://api.velour.sh`. |
+
+## Develop
 
 ```bash
 npm install
 npm run dev
 ```
 
-The server listens on `http://localhost:8787/mcp`. Set `VELOUR_API` in `wrangler.jsonc` to point it at a different API address.
+The hosted version then listens on `http://localhost:8787/mcp`.
+
+| Path | Contents |
+|---|---|
+| `src/core.js` | The tools and the protocol handling, shared by both versions |
+| `src/index.js` | Hosted version: a Cloudflare Worker over Streamable HTTP |
+| `bin/velour-mcp.js` | Local version: a command over stdio |
 
 ## Contact
 

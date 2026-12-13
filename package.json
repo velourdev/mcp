@@ -4,6 +4,14 @@
   "private": true,
   "type": "module",
   "description": "MCP server for Velour, the marketplace for uncensored AI models.",
+  "keywords": ["mcp", "model-context-protocol", "velour", "ai", "llm", "uncensored"],
+  "homepage": "https://velour.sh",
+  "repository": { "type": "git", "url": "git+https://github.com/velourdev/mcp.git" },
+  "bugs": { "url": "https://github.com/velourdev/mcp/issues" },
+  "author": "Velour <arez@velour.sh>",
+  "bin": { "velour-mcp": "bin/velour-mcp.js" },
+  "files": ["bin", "src/core.js", "README.md"],
+  "engines": { "node": ">=18" },
   "scripts": {
     "dev": "wrangler dev",
     "deploy": "wrangler deploy"
