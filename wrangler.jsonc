@@ -1,0 +1,14 @@
+{
+  "name": "velour-mcp",
+  "main": "src/index.js",
+  "compatibility_date": "2025-09-01",
+  "workers_dev": false,
+  "preview_urls": false,
+  "routes": [
+    { "pattern": "mcp.velour.sh", "custom_domain": true }
+  ],
+  "dev": { "host": "localhost" },
+  "vars": {
+    "VELOUR_API": "https://api.velour.sh"
+  }
+}
