@@ -73,24 +73,24 @@ The hosted server is a single Cloudflare Worker. It speaks MCP over Streamable H
 
 ## Run it locally
 
-The same server also runs on your own machine over stdio, for clients that only start local servers. It needs Node 18 or newer and has no dependencies.
-
-```bash
-git clone https://github.com/velourdev/mcp.git
-```
-
-Then point your client at it:
+The same server also runs on your own machine over stdio, for clients that only start local servers. It is on npm as [`@veloursh/mcp`](https://www.npmjs.com/package/@veloursh/mcp), needs Node 18 or newer and has no dependencies.
 
 ```json
 {
   "mcpServers": {
     "velour": {
-      "command": "node",
-      "args": ["/path/to/mcp/bin/velour-mcp.js"],
+      "command": "npx",
+      "args": ["-y", "@veloursh/mcp"],
       "env": { "VELOUR_API_KEY": "YOUR_KEY" }
     }
   }
 }
+```
+
+**Claude Code**
+
+```bash
+claude mcp add velour --env VELOUR_API_KEY=YOUR_KEY -- npx -y @veloursh/mcp
 ```
 
 | Setting | What it is |

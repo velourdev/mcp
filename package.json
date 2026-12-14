@@ -1,8 +1,8 @@
 {
-  "name": "velour-mcp",
+  "name": "@veloursh/mcp",
   "version": "0.1.0",
-  "private": true,
   "type": "module",
+  "publishConfig": { "access": "public" },
   "description": "MCP server for Velour, the marketplace for uncensored AI models.",
   "keywords": ["mcp", "model-context-protocol", "velour", "ai", "llm", "uncensored"],
   "homepage": "https://velour.sh",
