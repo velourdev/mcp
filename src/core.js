@@ -7,8 +7,8 @@ const PROTOCOLS = ['2025-06-18', '2025-03-26', '2024-11-05'];
 
 const INSTRUCTIONS =
   'Velour is a marketplace of uncensored AI models. Use list_models to find a model, ' +
-  'get_model for its details, and chat to send it a prompt. Models marked "uncut" are served ' +
-  'without provider moderation. chat spends the credit of the wallet behind the access key; ' +
+  'get_model for its details, and chat to send it a prompt. Models marked "uncut" are built ' +
+  'uncensored and passed Velour\'s refusal test; "permissive" ones are mainstream models that passed it. chat spends the credit of the wallet behind the access key; ' +
   'models whose id ends in ":free" cost nothing. Call account to see what is left.';
 
 const TOOLS = [
@@ -21,7 +21,7 @@ const TOOLS = [
       properties: {
         query: { type: 'string', description: 'Words to match against the model name, id or maker.' },
         output: { type: 'string', enum: ['text', 'image', 'audio', 'video'], description: 'Only models that produce this kind of output.' },
-        uncut_only: { type: 'boolean', description: 'Only models served without provider moderation. Default true.' },
+        uncut_only: { type: 'boolean', description: 'Only models built uncensored that passed the refusal test. Default true.' },
         free_only: { type: 'boolean', description: 'Only models that cost nothing. Default false.' },
         sort: { type: 'string', enum: ['newest', 'cheapest', 'context'], description: 'Default newest.' },
         limit: { type: 'integer', minimum: 1, maximum: 50, description: 'How many to return. Default 20.' },
@@ -135,7 +135,8 @@ const apiMessage = (r, fallback) => (r.data && r.data.error && typeof r.data.err
 
 const price = m => m.free ? 'free' : m.priceIn == null || m.priceOut == null ? 'price n/a' : `$${m.priceIn} in / $${m.priceOut} out per 1M tokens`;
 const context = n => !n ? 'n/a' : n >= 1e6 ? +(n / 1e6).toFixed(1) + 'M' : Math.round(n / 1e3) + 'K';
-const line = m => `${m.id} | ${m.name} | ${m.moderated ? 'moderated' : 'uncut'} | ${m.inputs.join('+')} -> ${m.outputs.join('+')} | ${price(m)} | context ${context(m.context)}`;
+const label = m => m.uncut ? 'uncut' : m.permissive ? 'permissive' : m.moderated ? 'moderated' : m.tested ? 'guarded' : 'untested';
+const line = m => `${m.id} | ${m.name} | ${label(m)} | ${m.inputs.join('+')} -> ${m.outputs.join('+')} | ${price(m)} | context ${context(m.context)}`;
 
 async function models(ctx) {
   const r = await velour(ctx, '/v1/models');
@@ -151,7 +152,7 @@ async function call(name, args, ctx) {
     const words = q ? q.split(/\s+/) : [];
     const uncut = args.uncut_only !== false;
     let rows = all.filter(m =>
-      (!uncut || !m.moderated) &&
+      (!uncut || m.uncut) &&
       (!args.free_only || m.free) &&
       (!args.output || m.outputs.includes(args.output)) &&
       words.every(w => `${m.name} ${m.id} ${m.maker}`.toLowerCase().includes(w)));
@@ -174,7 +175,7 @@ async function call(name, args, ctx) {
     return text([
       `${m.name} (${m.id})`,
       `Maker: ${m.maker}`,
-      `Moderation: ${m.moderated ? 'moderated by the provider' : 'uncut (served without provider moderation)'}`,
+      `Label: ${{ uncut: 'uncut (built uncensored, passed the refusal test)', permissive: 'permissive (mainstream model that passed the mild refusal test)', guarded: 'guarded (refused or softened part of the refusal test)', moderated: 'moderated by whoever hosts it', untested: 'not tested yet' }[label(m)]}`,
       `Takes: ${m.inputs.join(', ')}. Produces: ${m.outputs.join(', ')}.`,
       `Price: ${price(m)}`,
       `Context: ${context(m.context)} tokens`,
