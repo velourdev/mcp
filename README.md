@@ -32,7 +32,7 @@ Server address:
 https://mcp.velour.sh/mcp
 ```
 
-You need an access key for `chat` and `account`. Make one at [velour.sh/keys](https://velour.sh/keys) after your wallet is off the waitlist.
+You need an access key for `chat` and `account`. Make one at [velour.sh/keys](https://velour.sh/keys) after you connect a wallet.
 
 **Claude Code**
 
