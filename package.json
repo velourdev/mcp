@@ -3,7 +3,7 @@
   "version": "0.1.0",
   "type": "module",
   "publishConfig": { "access": "public" },
-  "description": "MCP server for Velour, the marketplace for uncensored AI models.",
+  "description": "MCP server for Velour, the first uncensored AI model marketplace on Robinhood Chain.",
   "keywords": ["mcp", "model-context-protocol", "velour", "ai", "llm", "uncensored"],
   "homepage": "https://velour.sh",
   "repository": { "type": "git", "url": "git+https://github.com/velourdev/mcp.git" },
