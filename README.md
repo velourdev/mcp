@@ -1,5 +1,5 @@
 <p align="center">
-  <a href="https://velour.sh"><img src="https://cdn.jsdelivr.net/gh/velourdev/velour@main/assets/banner.png?v=2" alt="Velour" width="100%"></a>
+  <a href="https://velour.sh"><img src="https://cdn.jsdelivr.net/gh/velourdev/velour@595d041726bd/assets/banner.png" alt="Velour" width="100%"></a>
 </p>
 
 <h1 align="center">Velour MCP</h1>
