@@ -116,3 +116,7 @@ The hosted version then listens on `http://localhost:8787/mcp`.
 ## Contact
 
 arez@velour.sh · [@useVelour](https://x.com/useVelour)
+
+## Licence
+
+[MIT](LICENSE)
