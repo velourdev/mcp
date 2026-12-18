@@ -1,0 +1,83 @@
+{
+  "manifest_version": "0.3",
+  "name": "velour",
+  "display_name": "Velour",
+  "version": "0.2.1",
+  "description": "Give Claude every model on Velour, the first uncensored AI marketplace for hosted and local models.",
+  "long_description": "Search the Velour catalogue and talk to 400+ hosted models, uncensored ones included, without leaving Claude.\n\nBrowsing models works without a key. To chat, make an access key at https://velour.sh/keys after you connect a wallet, and paste it in the extension settings. Usage comes off your own Velour credit, and models whose id ends in `:free` cost nothing.",
+  "author": {
+    "name": "Velour",
+    "email": "arez@velour.sh",
+    "url": "https://velour.sh"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/velourdev/mcp"
+  },
+  "homepage": "https://velour.sh",
+  "documentation": "https://docs.velour.sh/#mcp",
+  "support": "https://github.com/velourdev/mcp/issues",
+  "icon": "icon.png",
+  "server": {
+    "type": "node",
+    "entry_point": "bin/velour-mcp.js",
+    "mcp_config": {
+      "command": "node",
+      "args": [
+        "${__dirname}/bin/velour-mcp.js"
+      ],
+      "env": {
+        "VELOUR_API_KEY": "${user_config.api_key}"
+      }
+    }
+  },
+  "tools": [
+    {
+      "name": "list_models",
+      "description": "Search the Velour catalogue by name, output type, price or moderation. No key needed."
+    },
+    {
+      "name": "get_model",
+      "description": "Full details for one model: price, context size and what it takes in and puts out. No key needed."
+    },
+    {
+      "name": "chat",
+      "description": "Send a prompt to any model on Velour, uncensored ones included, and get its reply. Needs an access key."
+    },
+    {
+      "name": "account",
+      "description": "Credit left and spent for the wallet behind the access key."
+    }
+  ],
+  "keywords": [
+    "uncensored",
+    "models",
+    "llm",
+    "marketplace",
+    "chat",
+    "velour"
+  ],
+  "license": "MIT",
+  "privacy_policies": [
+    "https://velour.sh/privacy"
+  ],
+  "compatibility": {
+    "platforms": [
+      "darwin",
+      "win32",
+      "linux"
+    ],
+    "runtimes": {
+      "node": ">=18.0.0"
+    }
+  },
+  "user_config": {
+    "api_key": {
+      "type": "string",
+      "title": "Velour access key",
+      "description": "Make one at velour.sh/keys. Needed to chat and to see your credit. Browsing models works without it.",
+      "sensitive": true,
+      "required": false
+    }
+  }
+}

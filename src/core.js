@@ -2,7 +2,7 @@
 // (src/index.js) and the local command (bin/velour-mcp.js).
 
 const NAME = 'velour';
-export const VERSION = '0.1.0';
+export const VERSION = '0.2.1';
 const PROTOCOLS = ['2025-06-18', '2025-03-26', '2024-11-05'];
 
 const INSTRUCTIONS =
@@ -121,7 +121,7 @@ export async function handle(msg, ctx) {
 
 const text = (t, extra = {}) => ({ content: [{ type: 'text', text: t }], ...extra });
 const failed = t => text(t, { isError: true });
-const NEED_KEY = 'This tool needs a Velour access key. Make one at https://velour.sh/keys and send it as "Authorization: Bearer <key>" when connecting this server, or set VELOUR_API_KEY for the local command.';
+const NEED_KEY = 'This tool needs a Velour access key. Make one at https://velour.sh/keys and paste it into the Velour extension settings in Claude Desktop, send it as "Authorization: Bearer <key>" when connecting this server, or set VELOUR_API_KEY for the local command.';
 
 async function velour(ctx, path, init = {}) {
   const headers = { accept: 'application/json', ...(init.body ? { 'content-type': 'application/json' } : {}) };

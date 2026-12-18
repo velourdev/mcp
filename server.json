@@ -1,0 +1,63 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.velourdev/mcp",
+  "title": "Velour",
+  "description": "Search 400+ hosted AI models on Velour and chat with them, uncensored ones included.",
+  "repository": {
+    "url": "https://github.com/velourdev/mcp",
+    "source": "github"
+  },
+  "websiteUrl": "https://velour.sh",
+  "version": "0.2.1",
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://mcp.velour.sh/mcp",
+      "headers": [
+        {
+          "name": "Authorization",
+          "description": "Bearer followed by your velour access key from https://velour.sh/keys. Needed for chat and account; browsing models works without it.",
+          "isRequired": false,
+          "isSecret": true
+        }
+      ]
+    }
+  ],
+  "packages": [
+    {
+      "registryType": "npm",
+      "identifier": "@veloursh/mcp",
+      "version": "0.2.1",
+      "transport": {
+        "type": "stdio"
+      },
+      "environmentVariables": [
+        {
+          "name": "VELOUR_API_KEY",
+          "description": "Velour access key from https://velour.sh/keys. Needed for chat and account; browsing models works without it.",
+          "isRequired": false,
+          "isSecret": true,
+          "format": "string"
+        }
+      ]
+    },
+    {
+      "registryType": "mcpb",
+      "identifier": "https://github.com/velourdev/mcp/releases/download/v0.2.1/velour.mcpb",
+      "version": "0.2.1",
+      "fileSha256": "598989506d9d9021ef31b630068216ec46d965cd0f3dc946515351fd5baa370e",
+      "transport": {
+        "type": "stdio"
+      },
+      "environmentVariables": [
+        {
+          "name": "VELOUR_API_KEY",
+          "description": "Velour access key from https://velour.sh/keys. Needed for chat and account; browsing models works without it.",
+          "isRequired": false,
+          "isSecret": true,
+          "format": "string"
+        }
+      ]
+    }
+  ]
+}

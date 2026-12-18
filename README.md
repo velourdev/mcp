@@ -34,6 +34,10 @@ https://mcp.velour.sh/mcp
 
 You need an access key for `chat` and `account`. Make one at [velour.sh/keys](https://velour.sh/keys) after you connect a wallet.
 
+**Claude Desktop**
+
+Download [velour.mcpb](https://github.com/velourdev/mcp/releases/latest/download/velour.mcpb) and open it. Claude Desktop shows an install window: click Install, then paste your key in the extension's settings.
+
 **Claude Code**
 
 ```bash
@@ -112,6 +116,8 @@ The hosted version then listens on `http://localhost:8787/mcp`.
 | `src/core.js` | The tools and the protocol handling, shared by both versions |
 | `src/index.js` | Hosted version: a Cloudflare Worker over Streamable HTTP |
 | `bin/velour-mcp.js` | Local version: a command over stdio |
+| `mcpb/` | Manifest and icon for the Claude Desktop extension. `npm run mcpb` builds `dist/velour.mcpb` |
+| `server.json` | The entry in the official MCP Registry, as `io.github.velourdev/mcp` |
 
 ## Contact
 

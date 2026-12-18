@@ -16,7 +16,9 @@ Run by an MCP client over stdio. Settings come from the environment:
   process.exit(0);
 }
 
-const key = (process.env.VELOUR_API_KEY || '').trim();
+// An extension with no key saved can pass its placeholder through as text: treat that as no key.
+const raw = (process.env.VELOUR_API_KEY || '').trim();
+const key = raw.startsWith('${') ? '' : raw;
 const ctx = {
   env: { VELOUR_API: (process.env.VELOUR_API || 'https://api.velour.sh').replace(/\/+$/, '') },
   auth: key ? `Bearer ${key}` : '',
